@@ -4,35 +4,30 @@
   box-sizing: border-box;
 }
 
-.slidezy-track {
-  transition: transform 0.3s ease;
-}
-
 .slidezy-slide {
-  flex: 0 0 calc(100% / 3);
-  padding: 30px;
+  padding: 30px 50px;
 }
 
-.slidezy-slide:nth-child(1) {
-  background: #ff9e0d;
+.slide-1 {
+  background: #ff2723;
 }
 
-.slidezy-slide:nth-child(2) {
-  background-color: #ca17fc;
+.slide-2 {
+  background: #ffb223;
 }
 
-.slidezy-slide:nth-child(3) {
-  background-color: #175ffc;
+.slide-3 {
+  background: #91ff23;
 }
 
-.slidezy-slide:nth-child(4) {
-  background: #0dffbe;
+.slide-4 {
+  background: #23e5ff;
 }
 
-.slidezy-slide:nth-child(5) {
-  background-color: #fc173d;
+.slide-5 {
+  background: #7f23ff;
 }
 
-.slidezy-slide:nth-child(6) {
-  background-color: #e5fc17;
+.slide-6 {
+  background: #ff23ab;
 }
