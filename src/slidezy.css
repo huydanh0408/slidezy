@@ -1,5 +1,6 @@
 .slidezy-wrapper {
   position: relative;
+  overflow: hidden;
 }
 
 .slidezy-track {

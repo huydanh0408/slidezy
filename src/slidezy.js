@@ -1,18 +1,25 @@
 function Slidezy(selector, options) {
   this.container = document.querySelector(selector);
 
-  if (!this.container) return `Slidezy: Container "${selector} not found"`;
+  if (!this.container)
+    return console.error(`Slidezy: Container "${selector} not found"`);
 
   this.opt = Object.assign({}, options);
 
   this.slides = Array.from(this.container.children);
+  this.currentIndex = 0;
 
   this._init();
 }
 
 Slidezy.prototype.moveSlide = function (step) {
-  // logic
-  console.log(step);
+  this.currentIndex = Math.min(
+    Math.max(this.currentIndex + step, 0),
+    this.slides.length - 3,
+  );
+
+  this.offset = -this.currentIndex * (100 / 3);
+  this.track.style.transform = `translateX(${this.offset}%)`;
 };
 
 Slidezy.prototype._init = function () {

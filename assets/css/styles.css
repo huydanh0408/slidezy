@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+.slidezy-track {
+  transition: transform 0.3s ease;
+}
+
 .slidezy-slide {
   padding: 30px 50px;
 }
