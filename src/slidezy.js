@@ -86,13 +86,14 @@ Slidezy.prototype.moveSlide = function (step) {
     }
     this._isAnimating = false;
   }, this.opt.speed);
+
   this._updatePosition();
 };
 
 Slidezy.prototype._updatePosition = function (instant = false) {
+  this.offset = -this.currentIndex * (100 / this.opt.items);
   this.track.style.transition = instant
     ? "none"
     : `transform ${this.opt.speed}ms ease`;
-  this.offset = -(this.currentIndex * (100 / this.opt.items));
   this.track.style.transform = `translateX(${this.offset}%)`;
 };
