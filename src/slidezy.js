@@ -8,6 +8,7 @@ function Slidezy(selector, options) {
     {
       items: 1,
       loop: false,
+      speed: 300,
     },
     options,
   );
@@ -25,24 +26,26 @@ Slidezy.prototype.moveSlide = function (step) {
   const maxIndex = this.slides.length - this.opt.items;
   this.currentIndex = Math.min(Math.max(this.currentIndex + step, 0), maxIndex);
 
-  if (this.opt.loop) {
-    this.track.ontransitionend = () => {
+  setTimeout(() => {
+    if (this.opt.loop) {
       if (this.currentIndex <= 0) {
         this.currentIndex = maxIndex - this.opt.items;
       } else if (this.currentIndex >= maxIndex) {
         this.currentIndex = this.opt.items;
       }
       this._updatePosition(true);
-      this._isAnimating = false;
-    };
-  }
+    }
+    this._isAnimating = false;
+  }, this.opt.speed);
 
   this._updatePosition();
 };
 
 Slidezy.prototype._updatePosition = function (instant = false) {
   this.offset = -this.currentIndex * (100 / this.opt.items);
-  this.track.style.transition = instant ? "" : "transform 0.3s ease";
+  this.track.style.transition = instant
+    ? "none"
+    : `transform ${this.opt.speed}ms ease`;
   this.track.style.transform = `translateX(${this.offset}%)`;
 };
 
