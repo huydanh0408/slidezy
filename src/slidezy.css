@@ -1,6 +1,9 @@
 .slidezy-wrapper {
-  position: relative;
   overflow: hidden;
+}
+
+.slidezy-content {
+  position: relative;
 }
 
 .slidezy-track {
@@ -35,4 +38,23 @@
 
 .slidezy-next {
   right: 10px;
+}
+
+.slidezy-nav {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+  column-gap: 8px;
+}
+
+.slidezy-dot {
+  width: 8px;
+  height: 8px;
+  background: #ccc;
+  border-radius: 50%;
+  border: none;
+}
+
+.slidezy-dot.active {
+  background: #333;
 }
