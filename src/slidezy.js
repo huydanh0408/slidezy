@@ -34,11 +34,12 @@ Slidezy.prototype.moveSlide = function (step) {
 
   setTimeout(() => {
     if (this.opt.loop) {
-      if (this.currentIndex <= 0) {
-        this.currentIndex = maxIndex - this.opt.items;
+      const slideCount = this._getSlideCount();
+      if (this.currentIndex <= this.opt.items) {
+        this.currentIndex += slideCount;
         this._updatePosition(true);
-      } else if (this.currentIndex >= maxIndex) {
-        this.currentIndex = this.opt.items;
+      } else if (this.currentIndex > slideCount) {
+        this.currentIndex -= slideCount;
         this._updatePosition(true);
       }
     }
@@ -58,11 +59,15 @@ Slidezy.prototype._updatePosition = function (instant = false) {
   if (this.opt.nav && !instant) this._updateNav();
 };
 
+Slidezy.prototype._getSlideCount = function () {
+  return this.slides.length - (this.opt.loop ? this.opt.items * 2 : 0);
+};
+
 Slidezy.prototype._updateNav = function () {
   let realIndex = this.currentIndex;
 
   if (this.opt.loop) {
-    const slideCount = this.slides.length - this.opt.items * 2;
+    const slideCount = this._getSlideCount();
     realIndex = (this.currentIndex - this.opt.items + slideCount) % slideCount;
   }
 
