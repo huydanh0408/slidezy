@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="./assets/css/styles.css" />
   </head>
   <body>
+    <div class="my-controls">
+      <button class="slide-preBtn">Previous</button>
+      <button class="slide-nextBtn">Next</button>
+    </div>
     <div class="" id="slider">
       <div class="slide-1">Slide 1</div>
       <div class="slide-2">Slide 2</div>
@@ -23,6 +27,8 @@
       const slider = new Slidezy("#slider", {
         items: 3,
         loop: true,
+        prevButton: ".slide-preBtn",
+        nextButton: ".slide-nextBtn",
       });
     </script>
   </body>

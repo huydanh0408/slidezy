@@ -10,6 +10,11 @@ function Slidezy(selector, options) {
       loop: false,
       speed: 300,
       nav: true,
+      controls: true,
+      controlsText: ["<", ">"],
+      prevButton: null,
+      nextButton: null,
+      slideBy: 1,
     },
     options,
   );
@@ -74,7 +79,8 @@ Slidezy.prototype._init = function () {
 
   this._createContent();
   this._createTrack();
-  this._createControl();
+
+  if (this.opt.controls) this._createControls();
 
   if (this.opt.nav) this._createNav();
   this._updatePosition();
@@ -109,20 +115,31 @@ Slidezy.prototype._createTrack = function () {
   this.content.appendChild(this.track);
 };
 
-Slidezy.prototype._createControl = function () {
-  this.preBtn = document.createElement("button");
-  this.nextBtn = document.createElement("button");
+Slidezy.prototype._createControls = function () {
+  this.preBtn = this.opt.prevButton
+    ? document.querySelector(this.opt.prevButton)
+    : document.createElement("button");
 
-  this.preBtn.className = "slidezy-prev";
-  this.nextBtn.className = "slidezy-next";
+  this.nextBtn = this.opt.nextButton
+    ? document.querySelector(this.opt.nextButton)
+    : document.createElement("button");
 
-  this.preBtn.textContent = "<";
-  this.nextBtn.textContent = ">";
+  if (!this.opt.prevButton) {
+    this.preBtn.className = "slidezy-prev";
+    this.preBtn.textContent = this.opt.controlsText[0];
+    this.content.appendChild(this.preBtn);
+  }
 
-  this.content.append(this.preBtn, this.nextBtn);
+  if (!this.opt.nextButton) {
+    this.nextBtn.className = "slidezy-next";
+    this.nextBtn.textContent = this.opt.controlsText[1];
+    this.content.appendChild(this.nextBtn);
+  }
 
-  this.preBtn.onclick = () => this.moveSlide(-1);
-  this.nextBtn.onclick = () => this.moveSlide(1);
+  const stepSize =
+    this.opt.slideBy === "page" ? this.opt.items : this.opt.slideBy;
+  this.preBtn.onclick = () => this.moveSlide(-stepSize);
+  this.nextBtn.onclick = () => this.moveSlide(stepSize);
 };
 
 Slidezy.prototype._createNav = function () {
